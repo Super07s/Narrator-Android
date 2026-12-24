@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Narrator</title>
+<link rel="stylesheet" href="home.css">
+<script type="module" src="home.js"></script>
+</head>
+<body>
+<main>
+  <header class="top">
+    <img src="icons/icon128.png" alt="" class="logo" width="48" height="48">
+    <div>
+      <h1>Narrator</h1>
+      <p class="sub">Reads any text on your screen aloud.</p>
+    </div>
+  </header>
+
+  <aside class="update" id="update" role="status" hidden>
+    <p><b>Narrator <span id="upVer"></span> is out.</b> <a href="#" id="upNotes">What's new</a></p>
+    <button type="button" class="btn small" id="upGet">Download update</button>
+  </aside>
+
+  <section class="card" aria-labelledby="setup-h" id="setup">
+    <h2 id="setup-h">Set up</h2>
+    <p class="note" id="setupDone" hidden>All set. Select some text in any app and choose <b>Narrator</b>.</p>
+
+    <div class="step" id="stepOverlay">
+      <span class="tick" aria-hidden="true"></span>
+      <div class="what">
+        <b>Floating player</b>
+        <span>So the player can sit over your other apps while it reads.</span>
+      </div>
+      <button type="button" class="btn small" data-cmd="openOverlaySettings">Allow</button>
+    </div>
+
+    <div class="step" id="stepPick">
+      <span class="tick" aria-hidden="true"></span>
+      <div class="what">
+        <b>Pick text off the screen</b>
+        <span>For apps and sites that won't let you select text, like Isekai Zero and KageSekai. Turn on <b>Narrator</b> under Accessibility.</span>
+        <details class="help">
+          <summary>Android says it's a restricted setting?</summary>
+          <ol>
+            <li>Tap <b>Open app info</b> below.</li>
+            <li>Tap <b>⋮</b> at the top right, then <b>Allow restricted settings</b>.</li>
+            <li>Come back and tap <b>Turn on</b> again.</li>
+          </ol>
+          <button type="button" class="btn quiet small" data-cmd="openAppInfo">Open app info</button>
+        </details>
+      </div>
+      <button type="button" class="btn small" data-cmd="openAccessibilitySettings">Turn on</button>
+    </div>
+
+    <div class="step" id="stepNotify">
+      <span class="tick" aria-hidden="true"></span>
+      <div class="what">
+        <b>Notification</b>
+        <span>Shows play and pause while Narrator reads.</span>
+      </div>
+      <button type="button" class="btn small" data-cmd="requestNotifications">Allow</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="read-h">
+    <h2 id="read-h">Read</h2>
+    <div class="actions">
+      <button type="button" class="btn big" data-cmd="readClipboard"><span class="ico" aria-hidden="true">⧉</span>Read what I copied</button>
+      <button type="button" class="btn big" data-cmd="startPick" id="pickBtn"><span class="ico" aria-hidden="true">⌖</span>Pick text off the screen</button>
+    </div>
+    <p class="sample" id="sample">The lantern flickered once, then held. Somewhere below, a door creaked open, and slow footsteps began to climb the stairs.</p>
+    <button type="button" class="btn quiet small" id="trySample">Read this sample</button>
+  </section>
+
+  <section class="card" aria-labelledby="how-h">
+    <h2 id="how-h">Ways to start reading</h2>
+    <dl class="ways">
+      <div><dt>Select text</dt><dd>Then choose <b>Narrator</b> in the menu that pops up. In some apps it's under <b>⋮</b>.</dd></div>
+      <div><dt>Share</dt><dd>Share text from any app and pick <b>Narrator</b>.</dd></div>
+      <div><dt>Pick off the screen</dt><dd>Tap the <b>accessibility button</b>, the <b>Pick text</b> tile in Quick Settings, or the pick button on the player. Tap the first word, then the last word, or drag a box round the text.</dd></div>
+      <div><dt>On the player</dt><dd>Drag it by its top bar. <b>↘</b> makes it small. Tap a word in the transcript to jump there.</dd></div>
+    </dl>
+  </section>
+
+  <footer class="foot">
+    <button type="button" class="btn quiet" data-cmd="openSettings">Settings and voices</button>
+    <a href="https://github.com/Super07s/Narrator-Android" id="ghLink">Help and updates on GitHub</a>
+    <p class="ver">Version <span id="ver"></span></p>
+  </footer>
+</main>
+</body>
+</html>

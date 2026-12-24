@@ -1,0 +1,78 @@
+# Builds Narrator for Android on every change. Pushing a tag like v1.0.1
+# also publishes a release with the app, which the app's update check finds.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.NARRATOR_KEYSTORE_B64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Signing key
+        if: env.HAS_KEY == 'true'
+        env:
+          KEY_B64: ${{ secrets.NARRATOR_KEYSTORE_B64 }}
+        run: |
+          echo "$KEY_B64" | base64 -d > "$RUNNER_TEMP/narrator.p12"
+          echo "NARRATOR_KEYSTORE=$RUNNER_TEMP/narrator.p12" >> "$GITHUB_ENV"
+
+      - name: Test the pick logic
+        run: gradle --no-daemon --stacktrace testDebugUnitTest
+
+      - name: Build the app
+        env:
+          NARRATOR_KEYSTORE_PASSWORD: ${{ secrets.NARRATOR_KEYSTORE_PASSWORD }}
+          NARRATOR_KEY_ALIAS: ${{ secrets.NARRATOR_KEY_ALIAS }}
+          NARRATOR_KEY_PASSWORD: ${{ secrets.NARRATOR_KEY_PASSWORD }}
+        run: gradle --no-daemon --stacktrace assembleRelease
+
+      - name: Name the file
+        run: |
+          version=$(sed -n 's/^val narratorVersion = "\(.*\)"/\1/p' app/build.gradle.kts)
+          cp app/build/outputs/apk/release/app-release.apk "Narrator-Android-${version}.apk"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          ls -la Narrator-Android-*.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Narrator-Android-apk
+          path: Narrator-Android-*.apk
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::app/build.gradle.kts says $VERSION but the tag is $GITHUB_REF_NAME"
+            exit 1
+          fi
+          awk -v v="$VERSION" '/^## / { on = ($2 == v); next } on { print }' CHANGELOG.md > notes.md
+          {
+            echo
+            echo "**Install or update:** download \`Narrator-Android-${VERSION}.apk\` below on your tablet or phone and open it. Your settings are kept when you update."
+            echo
+            echo "First time? See the [install steps](https://github.com/${GITHUB_REPOSITORY}#install)."
+          } >> notes.md
+          gh release create "$GITHUB_REF_NAME" "Narrator-Android-${VERSION}.apk" --title "Narrator for Android ${VERSION}" --notes-file notes.md

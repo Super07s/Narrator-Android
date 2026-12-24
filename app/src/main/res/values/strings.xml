@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Narrator</string>
+    <string name="share_label">Read with Narrator</string>
+    <string name="settings_title">Narrator settings</string>
+    <string name="tile_label">Pick text</string>
+    <string name="a11y_label">Narrator: pick text off the screen</string>
+    <string name="a11y_summary">Read text you can\'t select, by picking it off the screen.</string>
+    <string name="a11y_description">When you choose Pick text (with the accessibility button, the Pick text tile or the player), Narrator takes a picture of the screen and finds the words in it on your device, so you can tap the ones to read aloud. It only looks at the screen when you pick text, and it never sends the picture anywhere. If you use a Gemini or Grok voice, only the words you picked are sent to that voice service.</string>
+    <string name="notify_channel">Reading aloud</string>
+    <string name="notify_reading">Reading aloud</string>
+    <string name="action_play_pause">Play or pause</string>
+    <string name="action_pick">Pick text</string>
+    <string name="action_close">Close</string>
+</resources>

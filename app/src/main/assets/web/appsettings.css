@@ -1,0 +1,31 @@
+.app-ways div { grid-template-columns: 170px 1fr; align-items: baseline; }
+.app-ways dt { color: var(--vellum); font-weight: 500; }
+.perm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.perm > div { display: grid; gap: 2px; }
+.perm span { color: var(--dusk); font-size: 14px; }
+.pill-btn {
+  flex: none;
+  min-width: 86px;
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--lamp);
+  color: var(--night);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.pill-btn.on { background: var(--well); color: var(--quiet); box-shadow: inset 0 0 0 1px var(--line); }
+.pill-btn:disabled { opacity: 0.55; }
+.perm + .toggle { margin-top: 14px; }
+@media (max-width: 560px) {
+  .app-ways div { grid-template-columns: 1fr; gap: 2px; }
+}
